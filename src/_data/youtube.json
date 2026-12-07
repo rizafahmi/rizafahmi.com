@@ -8,46 +8,46 @@
   },
   "stats": {
     "subscribers": 7270,
-    "totalViews": 395138,
-    "videoCount": 895
+    "totalViews": 397814,
+    "videoCount": 899
   },
   "momentum": {
-    "videosLast12Months": 163,
-    "viewsLast12Months": 67056,
-    "uploadsPerMonth": 13.6,
-    "monthsCovered": 12
+    "videosLast12Months": 164,
+    "viewsLast12Months": 68768,
+    "uploadsPerMonth": 13.7,
+    "monthsCovered": 13
   },
   "formats": {
     "shorts": {
-      "n": 89,
-      "median": 219,
-      "p25": 160,
-      "p75": 528,
+      "n": 90,
+      "median": 221,
+      "p25": 163,
+      "p75": 564,
       "min": 54,
-      "max": 2437
+      "max": 2446
     },
     "episode": {
-      "n": 85,
-      "median": 302,
-      "p25": 214,
-      "p75": 484,
+      "n": 86,
+      "median": 303,
+      "p25": 227,
+      "p75": 509,
       "min": 109,
-      "max": 1539
+      "max": 1544
     },
     "recorded": {
       "n": 1,
-      "median": 192,
-      "p25": 192,
-      "p75": 192,
-      "min": 192,
-      "max": 192
+      "median": 193,
+      "p25": 193,
+      "p75": 193,
+      "min": 193,
+      "max": 193
     }
   },
   "ngobrolinWeb": {
-    "episodes": 54,
-    "median": 258,
+    "episodes": 53,
+    "median": 259,
     "min": 109,
-    "max": 1539
+    "max": 1544
   },
   "topVideos": [
     {
@@ -55,7 +55,7 @@
       "title": "Cuplikan obrolan dengan pemilik platform sumopod",
       "publishedAt": "2025-09-18T13:00:38Z",
       "url": "https://www.youtube.com/watch?v=Han7XwHe0-I",
-      "views": 2437,
+      "views": 2446,
       "durationSeconds": 56,
       "isLive": false
     },
@@ -64,7 +64,7 @@
       "title": "Ada yang bertanya: pakai multi agent ai apa? Jawabannya belum karena saya belum swasembada token",
       "publishedAt": "2026-05-24T13:00:07Z",
       "url": "https://www.youtube.com/watch?v=zPsDnTJMpw8",
-      "views": 1714,
+      "views": 1716,
       "durationSeconds": 13,
       "isLive": false
     },
@@ -82,7 +82,7 @@
       "title": "Bedah Buku Panduan Coding - Ngobrolin WEB",
       "publishedAt": "2026-09-09T02:58:35Z",
       "url": "https://www.youtube.com/watch?v=_VoS7mnsUdQ",
-      "views": 1539,
+      "views": 1544,
       "durationSeconds": 5495,
       "isLive": true
     },
@@ -100,18 +100,54 @@
       "title": "Salah satu alat untuk menghemat token: RTK",
       "publishedAt": "2026-06-10T13:00:14Z",
       "url": "https://www.youtube.com/watch?v=upVDf49vT1c",
-      "views": 1385,
+      "views": 1392,
       "durationSeconds": 41,
       "isLive": false
     }
   ],
   "recentVideos": [
     {
+      "id": "86Vx8jjdc5s",
+      "title": "Jaman sekarang kita sangat dimanjakan AI. Tanya apa saja pasti bakal dapat jawabannya. Tapi bayar 💸",
+      "publishedAt": "2026-12-04T13:00:06Z",
+      "url": "https://www.youtube.com/watch?v=86Vx8jjdc5s",
+      "views": 1305,
+      "durationSeconds": 46,
+      "isLive": false
+    },
+    {
+      "id": "iyV3F2dai9k",
+      "title": "Tak perlu FOMO. Mari belajar AI seperlunya dan sesuai kemampuan saja.",
+      "publishedAt": "2026-12-02T17:00:39Z",
+      "url": "https://www.youtube.com/watch?v=iyV3F2dai9k",
+      "views": 116,
+      "durationSeconds": 167,
+      "isLive": false
+    },
+    {
+      "id": "EDl8js1Rd34",
+      "title": "Apakah teman-teman masih menyempatkan membaca dokumentasi atau buku di era AI?",
+      "publishedAt": "2026-12-02T13:00:13Z",
+      "url": "https://www.youtube.com/watch?v=EDl8js1Rd34",
+      "views": 94,
+      "durationSeconds": 61,
+      "isLive": false
+    },
+    {
+      "id": "gZEEl0BUngQ",
+      "title": "Bikin AI yang Merakit UI Sendiri secara Real-Time",
+      "publishedAt": "2026-12-02T02:28:59Z",
+      "url": "https://www.youtube.com/watch?v=gZEEl0BUngQ",
+      "views": 708,
+      "durationSeconds": 4588,
+      "isLive": true
+    },
+    {
       "id": "PV4LBJ5-PuE",
       "title": "Dulu perang framework sekarang perang AI",
       "publishedAt": "2026-11-27T13:00:38Z",
       "url": "https://www.youtube.com/watch?v=PV4LBJ5-PuE",
-      "views": 1278,
+      "views": 1297,
       "durationSeconds": 32,
       "isLive": false
     },
@@ -120,54 +156,18 @@
       "title": "Apakah materi belajar bahasa pemrograman masih diminati di era AI seperti saat ini?",
       "publishedAt": "2026-11-26T13:00:01Z",
       "url": "https://www.youtube.com/watch?v=W3hT-VnaDpE",
-      "views": 140,
-      "durationSeconds": 117,
-      "isLive": false
-    },
-    {
-      "id": "Q2nApksqWDI",
-      "title": "Agent skill andalan untuk desain bebas slop: impeccable",
-      "publishedAt": "2026-11-25T13:00:11Z",
-      "url": "https://www.youtube.com/watch?v=Q2nApksqWDI",
-      "views": 68,
-      "durationSeconds": 81,
-      "isLive": false
-    },
-    {
-      "id": "E5eJwWlCYgI",
-      "title": "Kenapa Aplikasi AI-mu Tidak Dipakai Orang? Bedah Buku The Mom Test",
-      "publishedAt": "2026-11-25T03:11:54Z",
-      "url": "https://www.youtube.com/watch?v=E5eJwWlCYgI",
-      "views": 354,
-      "durationSeconds": 5610,
-      "isLive": true
-    },
-    {
-      "id": "qEpmInLi4cs",
-      "title": "✨🔴 Latihan Menentukan Fitur - Vibe Streaming",
-      "publishedAt": "2026-11-24T03:31:29Z",
-      "url": "https://www.youtube.com/watch?v=qEpmInLi4cs",
-      "views": 340,
-      "durationSeconds": 6808,
-      "isLive": true
-    },
-    {
-      "id": "wxe9_EGT5O0",
-      "title": "Deployment pun sekarang banyak dibantu LLM",
-      "publishedAt": "2026-11-20T13:00:30Z",
-      "url": "https://www.youtube.com/watch?v=wxe9_EGT5O0",
-      "views": 509,
+      "views": 147,
       "durationSeconds": 117,
       "isLive": false
     }
   ],
   "window": {
-    "videosAnalyzed": 299,
-    "from": "2024-04-23",
-    "to": "2026-11-27",
-    "videosSummarized": 175,
-    "statsFrom": "2025-09-03",
-    "statsTo": "2026-11-06",
+    "videosAnalyzed": 300,
+    "from": "2024-04-30",
+    "to": "2026-12-04",
+    "videosSummarized": 177,
+    "statsFrom": "2025-09-12",
+    "statsTo": "2026-11-11",
     "matureMinDays": 21,
     "statsMaxAgeDays": 456
   },
@@ -207,7 +207,7 @@
       "title": "Ngobrolin Pengalaman Frontend @imrenagi -  Ngobrolin WEB",
       "publishedAt": "2024-12-11T02:37:51Z",
       "url": "https://www.youtube.com/watch?v=jxW4wishA8s",
-      "views": 3989,
+      "views": 3992,
       "durationSeconds": 5375,
       "isLive": true,
       "tag": "Web"
@@ -233,7 +233,7 @@
       "tag": "Edukasi"
     }
   ],
-  "updatedAt": "2026-11-30T02:33:06.749Z",
+  "updatedAt": "2026-12-07T02:21:55.444Z",
   "source": {
     "api": "YouTube Data API v3",
     "note": "Public stats only. For geo/demographics, use YouTube Analytics API + OAuth."
