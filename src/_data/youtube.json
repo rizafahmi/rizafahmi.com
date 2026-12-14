@@ -8,31 +8,31 @@
   },
   "stats": {
     "subscribers": 7270,
-    "totalViews": 397814,
-    "videoCount": 899
+    "totalViews": 399316,
+    "videoCount": 903
   },
   "momentum": {
-    "videosLast12Months": 164,
-    "viewsLast12Months": 68768,
-    "uploadsPerMonth": 13.7,
+    "videosLast12Months": 166,
+    "viewsLast12Months": 69428,
+    "uploadsPerMonth": 13.8,
     "monthsCovered": 13
   },
   "formats": {
     "shorts": {
-      "n": 90,
-      "median": 221,
-      "p25": 163,
-      "p75": 564,
-      "min": 54,
+      "n": 92,
+      "median": 225,
+      "p25": 165,
+      "p75": 572,
+      "min": 55,
       "max": 2446
     },
     "episode": {
-      "n": 86,
-      "median": 303,
-      "p25": 227,
-      "p75": 509,
+      "n": 85,
+      "median": 304,
+      "p25": 230,
+      "p75": 510,
       "min": 109,
-      "max": 1544
+      "max": 1546
     },
     "recorded": {
       "n": 1,
@@ -44,10 +44,10 @@
     }
   },
   "ngobrolinWeb": {
-    "episodes": 53,
-    "median": 259,
+    "episodes": 52,
+    "median": 260,
     "min": 109,
-    "max": 1544
+    "max": 1546
   },
   "topVideos": [
     {
@@ -73,7 +73,7 @@
       "title": "Ada yang merasa lebih cepat lelah ketika harus mengkaji kode dari AI?",
       "publishedAt": "2026-07-01T13:00:07Z",
       "url": "https://www.youtube.com/watch?v=N3roU-_zN6s",
-      "views": 1594,
+      "views": 1595,
       "durationSeconds": 25,
       "isLive": false
     },
@@ -82,7 +82,7 @@
       "title": "Bedah Buku Panduan Coding - Ngobrolin WEB",
       "publishedAt": "2026-09-09T02:58:35Z",
       "url": "https://www.youtube.com/watch?v=_VoS7mnsUdQ",
-      "views": 1544,
+      "views": 1546,
       "durationSeconds": 5495,
       "isLive": true
     },
@@ -100,18 +100,54 @@
       "title": "Salah satu alat untuk menghemat token: RTK",
       "publishedAt": "2026-06-10T13:00:14Z",
       "url": "https://www.youtube.com/watch?v=upVDf49vT1c",
-      "views": 1392,
+      "views": 1411,
       "durationSeconds": 41,
       "isLive": false
     }
   ],
   "recentVideos": [
     {
+      "id": "c0YH47MRx4s",
+      "title": "Kemampuan merangkai kode hingga menjadi aplikasi merupakan",
+      "publishedAt": "2026-12-11T13:00:34Z",
+      "url": "https://www.youtube.com/watch?v=c0YH47MRx4s",
+      "views": 71,
+      "durationSeconds": 122,
+      "isLive": false
+    },
+    {
+      "id": "dOIosEylTNo",
+      "title": "Penjelasan singkat tentang agent skill p-stack karya Mbak Poteto",
+      "publishedAt": "2026-12-10T13:00:00Z",
+      "url": "https://www.youtube.com/watch?v=dOIosEylTNo",
+      "views": 62,
+      "durationSeconds": 103,
+      "isLive": false
+    },
+    {
+      "id": "papYkWOY0tI",
+      "title": "Bagaimana cara memilih LLM agar sesuai keinginan?",
+      "publishedAt": "2026-12-09T13:00:19Z",
+      "url": "https://www.youtube.com/watch?v=papYkWOY0tI",
+      "views": 300,
+      "durationSeconds": 40,
+      "isLive": false
+    },
+    {
+      "id": "UPuNk1vITsE",
+      "title": "Kenapa Tiap Hari Muncul Browser Baru? | Ngobrolin WEB",
+      "publishedAt": "2026-12-09T02:57:42Z",
+      "url": "https://www.youtube.com/watch?v=UPuNk1vITsE",
+      "views": 616,
+      "durationSeconds": 6330,
+      "isLive": true
+    },
+    {
       "id": "86Vx8jjdc5s",
       "title": "Jaman sekarang kita sangat dimanjakan AI. Tanya apa saja pasti bakal dapat jawabannya. Tapi bayar 💸",
       "publishedAt": "2026-12-04T13:00:06Z",
       "url": "https://www.youtube.com/watch?v=86Vx8jjdc5s",
-      "views": 1305,
+      "views": 1317,
       "durationSeconds": 46,
       "isLive": false
     },
@@ -120,54 +156,18 @@
       "title": "Tak perlu FOMO. Mari belajar AI seperlunya dan sesuai kemampuan saja.",
       "publishedAt": "2026-12-02T17:00:39Z",
       "url": "https://www.youtube.com/watch?v=iyV3F2dai9k",
-      "views": 116,
+      "views": 125,
       "durationSeconds": 167,
-      "isLive": false
-    },
-    {
-      "id": "EDl8js1Rd34",
-      "title": "Apakah teman-teman masih menyempatkan membaca dokumentasi atau buku di era AI?",
-      "publishedAt": "2026-12-02T13:00:13Z",
-      "url": "https://www.youtube.com/watch?v=EDl8js1Rd34",
-      "views": 94,
-      "durationSeconds": 61,
-      "isLive": false
-    },
-    {
-      "id": "gZEEl0BUngQ",
-      "title": "Bikin AI yang Merakit UI Sendiri secara Real-Time",
-      "publishedAt": "2026-12-02T02:28:59Z",
-      "url": "https://www.youtube.com/watch?v=gZEEl0BUngQ",
-      "views": 708,
-      "durationSeconds": 4588,
-      "isLive": true
-    },
-    {
-      "id": "PV4LBJ5-PuE",
-      "title": "Dulu perang framework sekarang perang AI",
-      "publishedAt": "2026-11-27T13:00:38Z",
-      "url": "https://www.youtube.com/watch?v=PV4LBJ5-PuE",
-      "views": 1297,
-      "durationSeconds": 32,
-      "isLive": false
-    },
-    {
-      "id": "W3hT-VnaDpE",
-      "title": "Apakah materi belajar bahasa pemrograman masih diminati di era AI seperti saat ini?",
-      "publishedAt": "2026-11-26T13:00:01Z",
-      "url": "https://www.youtube.com/watch?v=W3hT-VnaDpE",
-      "views": 147,
-      "durationSeconds": 117,
       "isLive": false
     }
   ],
   "window": {
     "videosAnalyzed": 300,
-    "from": "2024-04-30",
-    "to": "2026-12-04",
-    "videosSummarized": 177,
-    "statsFrom": "2025-09-12",
-    "statsTo": "2026-11-11",
+    "from": "2024-05-14",
+    "to": "2026-12-11",
+    "videosSummarized": 178,
+    "statsFrom": "2025-09-17",
+    "statsTo": "2026-11-20",
     "matureMinDays": 21,
     "statsMaxAgeDays": 456
   },
@@ -187,7 +187,7 @@
       "title": "Layar lega serbaguna dan memesona. Review BENQ GW3290QT",
       "publishedAt": "2023-07-31T13:00:20Z",
       "url": "https://www.youtube.com/watch?v=JsWtmdTPSzs",
-      "views": 488,
+      "views": 489,
       "durationSeconds": 276,
       "isLive": false,
       "tag": "Review"
@@ -207,7 +207,7 @@
       "title": "Ngobrolin Pengalaman Frontend @imrenagi -  Ngobrolin WEB",
       "publishedAt": "2024-12-11T02:37:51Z",
       "url": "https://www.youtube.com/watch?v=jxW4wishA8s",
-      "views": 3992,
+      "views": 3994,
       "durationSeconds": 5375,
       "isLive": true,
       "tag": "Web"
@@ -233,7 +233,7 @@
       "tag": "Edukasi"
     }
   ],
-  "updatedAt": "2026-12-07T02:21:55.444Z",
+  "updatedAt": "2026-12-14T09:24:57.509Z",
   "source": {
     "api": "YouTube Data API v3",
     "note": "Public stats only. For geo/demographics, use YouTube Analytics API + OAuth."
