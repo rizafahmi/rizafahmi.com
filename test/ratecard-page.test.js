@@ -88,8 +88,8 @@ test("renders packages, unit prices, and extras in id-ID currency format", () =>
   assert.match(html, /Rp 7\.500\.000/);
 });
 
-test("keeps the choice small: 3 packages, exactly one featured, at most 5 unit items", () => {
-  assert.equal(ratecardData.packages.length, 3);
+test("keeps the choice small: 4 packages, exactly one featured, at most 5 unit items", () => {
+  assert.equal(ratecardData.packages.length, 4);
   const featured = ratecardData.packages.filter((p) => p.featured);
   assert.equal(featured.length, 1);
   assert.equal(featured[0].name, "Short-Form Lintas Kanal");
@@ -102,23 +102,23 @@ test("keeps the choice small: 3 packages, exactly one featured, at most 5 unit i
 
 test("package regularPrice equals the sum of its unit-price components and beats them", () => {
   for (const pkg of ratecardData.packages) {
-    if (!pkg.components) {
-      assert.equal(pkg.regularPrice, undefined, `${pkg.name} has no components to strike through`);
-      continue;
+    if (pkg.components) {
+      const sum = pkg.components.reduce((total, name) => total + itemPrice(name), 0);
+      assert.equal(pkg.regularPrice, sum, pkg.name);
     }
-    const sum = pkg.components.reduce((total, name) => total + itemPrice(name), 0);
-    assert.equal(pkg.regularPrice, sum, pkg.name);
-    assert.ok(pkg.price < pkg.regularPrice, `${pkg.name} must be cheaper than à la carte`);
+    if (pkg.regularPrice !== undefined) {
+      assert.ok(pkg.price < pkg.regularPrice, `${pkg.name} must be cheaper than regularPrice`);
+    }
   }
 });
 
-test("Ngobrolin WEB multi-episode option is 4 sponsor sessions + Amplifier, discounted", () => {
+test("Sponsor Ngobrolin WEB is 4 sponsor sessions + Amplifier, discounted", () => {
   const sponsor = ratecardData.packages.find((p) => p.name === "Sponsor Mention & Livestream");
-  const { option } = sponsor;
-  assert.equal(option.regularPrice, sponsor.price * 4 + itemPrice("Amplifier X & LinkedIn"));
-  assert.ok(option.price < option.regularPrice);
+  const series = ratecardData.packages.find((p) => p.name === "Sponsor Ngobrolin WEB");
+  assert.equal(series.regularPrice, sponsor.price * 4 + itemPrice("Amplifier X & LinkedIn"));
+  assert.ok(series.price < series.regularPrice);
   const html = render();
-  assert.match(html, new RegExp(`hemat ${rp(option.regularPrice - option.price)}`));
+  assert.match(html, new RegExp(`Hemat ${rp(series.regularPrice - series.price)}`));
   assert.match(html, /30–60 detik/);
   assert.match(html, /tautan di deskripsi/i);
 });

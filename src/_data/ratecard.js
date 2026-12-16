@@ -2,8 +2,8 @@
  * Data kurasi untuk halaman /ratecard/ (unlisted / noindex).
  *
  * Struktur halaman, sengaja dibuat sedikit pilihan supaya sponsor cepat memilih:
- *   1. `packages`: 3 paket berdasarkan objektif. Satu diberi `featured: true`
- *      (badge "Paling populer"); cukup satu saja.
+ *   1. `packages`: 4 paket berdasarkan objektif (grid 2×2 di layar & cetak).
+ *      Satu diberi `featured: true` (badge "Paling populer"); cukup satu saja.
  *   2. `items`: harga satuan, maksimal ±4 baris. Format kecil (Story, Community
  *      Post, slot livestream satuan) TIDAK dijual satuan; mereka bonus/isi paket.
  *   3. `extras`: biaya tambahan dalam persen dari nilai kerjasama.
@@ -72,12 +72,6 @@ export default {
         "Tautan di deskripsi dan pinned comment/chat",
         "Khusus livestream: video pre-stream 30 detik (materi klien) + logo/banner di layar sepanjang sesi",
       ],
-      option: {
-        label: "4 episode Ngobrolin WEB + 1× Amplifier X & LinkedIn",
-        price: 10500000,
-        // 4 × 2,75jt + Amplifier 1jt
-        regularPrice: 12000000,
-      },
     },
     {
       name: "Short-Form Lintas Kanal",
@@ -104,6 +98,19 @@ export default {
         "1 cutdown pendek untuk Shorts/Reels",
         "Amplifier: 1 utas X + 1 post LinkedIn",
         "Bonus: Community Post di YouTube",
+      ],
+    },
+    {
+      name: "Sponsor Ngobrolin WEB",
+      goal: "Kehadiran rutin 1 bulan & rekrutmen developer",
+      price: 10500000,
+      unit: "per 4 episode",
+      // 4 × Sponsor Mention & Livestream (2,75jt) + Amplifier X & LinkedIn (1jt)
+      regularPrice: 12000000,
+      includes: [
+        "Paket Sponsor Mention & Livestream × 4 episode Ngobrolin WEB",
+        "1× Amplifier di X & LinkedIn (1 utas X + 1 post LinkedIn)",
+        "Tautan di deskripsi dan pinned chat di setiap episode",
       ],
     },
   ],

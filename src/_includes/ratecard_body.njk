@@ -29,7 +29,7 @@
     <p class="ratecard-lede">
       Saya Riza Fahmi — membuat konten pemrograman untuk developer Indonesia sejak 2012
       (AI &amp; agentic coding, Elixir, cloud, dan web). Halaman ini merangkum jangkauan kanal
-      terkini, tiga paket sponsorship, dan harga satuan.
+      terkini, empat paket sponsorship, dan harga satuan.
     </p>
     <p class="ratecard-print-meta">
       rizafahmi.com/ratecard · {{ ratecard.contact.email }} · {{ ratecard.contact.phoneDisplay }}
@@ -110,7 +110,7 @@
   <section class="ratecard-section">
     <h2>Pilih Paket</h2>
     <p class="ratecard-note">
-      Tiga paket berdasarkan objektif kampanye. Belum yakin? Mulai dari yang bertanda paling populer.
+      Empat paket berdasarkan objektif kampanye. Belum yakin? Mulai dari yang bertanda paling populer.
     </p>
     <div class="ratecard-bundles">
       {% for pkg in ratecard.packages %}
@@ -138,13 +138,6 @@
               <li>{{ line }}</li>
             {% endfor %}
           </ul>
-          {% if pkg.option %}
-            <p class="ratecard-bundle-fit">
-              <strong>{{ pkg.option.label }}:</strong>
-              Rp {{ pkg.option.price | localeString }}
-              (hemat Rp {{ (pkg.option.regularPrice - pkg.option.price) | localeString }})
-            </p>
-          {% endif %}
         </article>
       {% endfor %}
     </div>
