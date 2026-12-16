@@ -1,0 +1,23 @@
+---
+layout: main
+title: Rate Card — Riza Fahmi
+permalink: /ratecard/
+pageCss: ratecard.css
+pageBodyClass: ratecard-body
+noindex: true
+eleventyExcludeFromCollections: true
+description: Daftar harga dan paket kerjasama sponsorship YouTube, Instagram, dan lintas kanal bersama Riza Fahmi.
+---
+
+{% import "ratecard_body.njk" as rc %}
+
+<main id="main-content" class="container ratecard-page prose" data-pagefind-ignore>
+  {{ rc.ratecardBody(ratecard, youtube, youtube | renderableFormats) }}
+</main>
+
+<script>
+  (function () {
+    var button = document.querySelector("[data-ratecard-print]");
+    if (button) button.addEventListener("click", function () { window.print(); });
+  })();
+</script>

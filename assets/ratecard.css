@@ -1,0 +1,599 @@
+/*
+ * /ratecard/ — halaman daftar harga & paket sponsorship (unlisted / noindex).
+ *
+ * Dua tampilan dari satu markup:
+ *   - di layar: mengikuti sistem desain Neo-Acid Gallery (flat, sudut tajam,
+ *     border 2px/4px, tanpa bayangan/gradien, warna aksen untuk struktur/hover);
+ *   - di kertas (@media print): dokumen A4 hitam di atas putih siap kirim PDF,
+ *     tanpa chrome situs, dan menjaga kartu/baris tabel tidak terbelah.
+ */
+
+/* ---------------------------------------------------------------- layar --- */
+
+.ratecard-page {
+  max-width: 720px;
+}
+
+.ratecard-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.ratecard-button {
+  display: inline-block;
+  padding: 0.625rem 1rem;
+  border: 2px solid var(--border-color);
+  background: transparent;
+  color: var(--text-color);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.ratecard-button:hover {
+  background-color: var(--accent-acid);
+  color: #0a0b0d;
+}
+
+[data-theme="dark"] .ratecard-button:hover {
+  background-color: var(--accent-cobalt);
+  color: #ffffff;
+}
+
+.ratecard-button-primary {
+  background-color: var(--accent-acid);
+  color: #0a0b0d;
+}
+
+[data-theme="dark"] .ratecard-button-primary {
+  background-color: var(--accent-acid);
+  color: #0a0b0d;
+}
+
+.ratecard-button-primary:hover {
+  background-color: var(--accent-cobalt);
+  color: #ffffff;
+}
+
+.ratecard-header {
+  border-bottom: 4px solid var(--border-color);
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.ratecard-eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--meta-color);
+}
+
+.ratecard-header h1 {
+  margin: 0 0 0.75rem;
+}
+
+.ratecard-lede {
+  max-width: 65ch;
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.ratecard-print-meta {
+  display: none;
+}
+
+.ratecard-section {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--border-color);
+}
+
+.ratecard-header + .ratecard-section {
+  margin-top: 2rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.ratecard-section h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.ratecard-section h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ratecard-note {
+  max-width: 65ch;
+  color: var(--meta-color);
+  font-size: 0.9375rem;
+}
+
+/* Statistik — 3 kolom di desktop, bertumpuk di layar sempit */
+.ratecard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.ratecard-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 2px solid var(--border-color);
+}
+
+.ratecard-stat:hover {
+  background-color: var(--accent-cobalt);
+  color: #ffffff;
+}
+
+.ratecard-stat-figure {
+  font-family: Unbounded, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.ratecard-stat-label,
+.ratecard-stat-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.ratecard-stat-note {
+  opacity: 0.75;
+}
+
+/* Kartu paket bundle */
+.ratecard-bundles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.ratecard-bundle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--border-color);
+}
+
+.ratecard-bundle-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.ratecard-bundle-top h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.ratecard-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--accent-acid);
+  color: #0a0b0d;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ratecard-price {
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.ratecard-price-prefix,
+.ratecard-price-unit {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--meta-color);
+}
+
+.ratecard-price strong {
+  font-family: Unbounded, system-ui, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ratecard-regular-price {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--meta-color);
+}
+
+.ratecard-bundle-summary {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.ratecard-bundle-fit {
+  margin: auto 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-color);
+  font-size: 0.875rem;
+  color: var(--meta-color);
+}
+
+/* Grup kanal & tabel harga */
+.ratecard-channel {
+  margin-top: 2rem;
+}
+
+.ratecard-channel:first-of-type {
+  margin-top: 1rem;
+}
+
+.ratecard-channel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.ratecard-channel-head h3 {
+  margin: 0;
+}
+
+.ratecard-channel-handle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.ratecard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.ratecard-perf-table {
+  display: block;
+  overflow-x: auto;
+}
+
+.ratecard-table th,
+.ratecard-table td {
+  padding: 0.75rem 0.875rem;
+  border: 2px solid var(--border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ratecard-perf-table th,
+.ratecard-perf-table td {
+  white-space: nowrap;
+}
+
+.ratecard-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ratecard-format-cell {
+  min-width: 11rem;
+}
+
+.ratecard-producer {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--meta-color);
+}
+
+.ratecard-details-cell {
+  font-size: 0.9375rem;
+}
+
+.ratecard-price-cell {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.ratecard-unit {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6875rem;
+  color: var(--meta-color);
+}
+
+@media (max-width: 640px) {
+  .ratecard-rates-table thead {
+    display: none;
+  }
+
+  .ratecard-rates-table,
+  .ratecard-rates-table tbody,
+  .ratecard-rates-table tr,
+  .ratecard-rates-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ratecard-rates-table tr {
+    margin-bottom: 0.875rem;
+    border: 2px solid var(--border-color);
+  }
+
+  .ratecard-rates-table td {
+    border: none;
+    border-bottom: 1px dashed var(--border-color);
+    padding: 0.625rem 0.875rem;
+  }
+
+  .ratecard-rates-table td:last-child {
+    border-bottom: none;
+  }
+
+  .ratecard-format-cell {
+    min-width: 0;
+  }
+}
+
+/* Sponsor terdahulu */
+.ratecard-brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.ratecard-brands li {
+  padding: 0.45rem 0.85rem;
+  border: 2px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.ratecard-brands li:hover {
+  background-color: var(--accent-acid);
+  color: #0a0b0d;
+}
+
+.ratecard-notes-list {
+  padding-left: 1.25rem;
+}
+
+.ratecard-notes-list li {
+  margin-bottom: 0.5rem;
+}
+
+/* Kontak */
+.ratecard-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.ratecard-cta {
+  display: inline-block;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.ratecard-cta-primary {
+  background-color: var(--accent-acid);
+  color: #0a0b0d;
+}
+
+.ratecard-cta:hover {
+  background-color: var(--accent-cobalt);
+  color: #ffffff;
+}
+
+/* ---------------------------------------------------------------- cetak --- */
+
+@media print {
+  @page {
+    size: A4;
+    margin-top: 14mm;
+    margin-right: 14mm;
+    margin-bottom: 14mm;
+    margin-left: 14mm;
+  }
+
+  html,
+  body.ratecard-body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  .skip-link,
+  .site-header,
+  .theme-toggle,
+  .ratecard-toolbar,
+  footer {
+    display: none !important;
+  }
+
+  .ratecard-page {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ratecard-page h1,
+  .ratecard-page h2,
+  .ratecard-page h3 {
+    font-family: Unbounded, system-ui, sans-serif;
+    font-weight: 800;
+    color: #000000 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .ratecard-page h1 {
+    font-size: 20pt;
+  }
+
+  .ratecard-page h2 {
+    font-size: 13pt;
+    margin-bottom: 0.5rem;
+  }
+
+  .ratecard-page h3 {
+    font-size: 10.5pt;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+
+  .ratecard-header {
+    border-bottom: 2pt solid #000000;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .ratecard-print-meta {
+    display: block;
+    margin: 0.5rem 0 0;
+    font-family: "Martian Mono", monospace;
+    font-size: 8pt;
+    color: #333333;
+  }
+
+  .ratecard-section {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1pt solid #000000;
+  }
+
+  .ratecard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+  }
+
+  .ratecard-stat {
+    padding: 0.6rem;
+    border: 1pt solid #000000;
+    break-inside: avoid;
+  }
+
+  .ratecard-stat-figure {
+    font-size: 14pt;
+  }
+
+  .ratecard-bundles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .ratecard-bundle {
+    padding: 0.7rem;
+    border: 1pt solid #000000;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ratecard-badge {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1pt solid #000000;
+  }
+
+  .ratecard-price strong {
+    font-size: 11.5pt;
+  }
+
+  .ratecard-channel {
+    margin-top: 1rem;
+    break-inside: avoid;
+  }
+
+  .ratecard-perf-table {
+    display: table;
+    overflow: visible;
+  }
+
+  .ratecard-table th,
+  .ratecard-table td {
+    border: 1pt solid #000000;
+    padding: 0.35rem 0.5rem;
+    font-size: 8.5pt;
+  }
+
+  .ratecard-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ratecard-brands li {
+    border: 1pt solid #000000;
+    padding: 0.2rem 0.5rem;
+    font-size: 8pt;
+  }
+
+  .ratecard-cta {
+    border: 1pt solid #000000;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0.4rem 0.75rem;
+    font-size: 8.5pt;
+  }
+
+  .ratecard-note,
+  .ratecard-eyebrow,
+  .ratecard-price-prefix,
+  .ratecard-price-unit,
+  .ratecard-regular-price,
+  .ratecard-bundle-fit,
+  .ratecard-producer,
+  .ratecard-unit {
+    color: #333333 !important;
+  }
+}

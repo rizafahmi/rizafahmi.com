@@ -1,0 +1,206 @@
+{#
+  /ratecard/ — halaman rate card (unlisted / noindex).
+
+  Statistik YouTube diambil langsung dari `src/_data/youtube.json` (sumber yang
+  sama dengan /kerjasama/), sedangkan daftar harga, paket bundle, dan detail
+  kontak dikurasi di `src/_data/ratecard.js`.
+#}
+
+{% macro statCard(figure, label, note) %}
+  <div class="ratecard-stat">
+    <span class="ratecard-stat-figure">{{ figure }}</span>
+    <span class="ratecard-stat-label">{{ label }}</span>
+    {% if note %}<span class="ratecard-stat-note">{{ note }}</span>{% endif %}
+  </div>
+{% endmacro %}
+
+{% macro ratecardBody(ratecard, youtube, formatKeys) %}
+  {% set formatLabels = { episode: "Livestream / episode penuh", shorts: "Shorts", recorded: "Video rekaman" } %}
+
+  <div class="ratecard-toolbar" role="group" aria-label="Aksi halaman rate card">
+    <button type="button" class="ratecard-button" data-ratecard-print>Cetak / Simpan PDF</button>
+    <a class="ratecard-button" href="/kerjasama/">Lihat media kit lengkap</a>
+    <a class="ratecard-button ratecard-button-primary" href="#kontak">Ajukan kerjasama</a>
+  </div>
+
+  <header class="ratecard-header">
+    <p class="ratecard-eyebrow">Rate Card · {{ ratecard.updatedLabel }}</p>
+    <h1>Mari Kolaborasi</h1>
+    <p class="ratecard-lede">
+      Saya Riza Fahmi — membuat konten pemrograman untuk developer Indonesia sejak 2012
+      (AI &amp; agentic coding, Elixir, cloud, dan web). Halaman ini merangkum jangkauan kanal
+      terkini, paket bundle, dan daftar harga mulai dari untuk sponsorship.
+    </p>
+    <p class="ratecard-print-meta">
+      rizafahmi.com/ratecard · {{ ratecard.contact.email }} · {{ ratecard.contact.phoneDisplay }}
+    </p>
+  </header>
+
+  <section class="ratecard-section">
+    <h2>Jangkauan YouTube</h2>
+    {% if youtube and youtube.stats and youtube.stats.subscribers %}
+      <div class="ratecard-stats">
+        {{ statCard(youtube.stats.subscribers | localeString, "subscriber") }}
+        {{ statCard(youtube.stats.totalViews | localeString, "total penonton") }}
+        {{ statCard(youtube.stats.videoCount | localeString, "video terbit") }}
+      </div>
+
+      {% if youtube.momentum %}
+        <div class="ratecard-stats">
+          {{ statCard(youtube.momentum.videosLast12Months | localeString, "video", "12 bulan terakhir") }}
+          {{ statCard(youtube.momentum.viewsLast12Months | localeString, "penonton", "dari video 12 bulan terakhir") }}
+          {{ statCard(youtube.momentum.uploadsPerMonth | localeString, "video per bulan", "rata-rata") }}
+        </div>
+      {% endif %}
+
+      {% if formatKeys and formatKeys.length and youtube.window and youtube.window.statsFrom %}
+        <table class="ratecard-table ratecard-perf-table">
+          <thead>
+            <tr>
+              <th>Format YouTube</th>
+              <th>Median penonton</th>
+              <th>Rentang</th>
+              <th>Jumlah video</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for key in formatKeys %}
+              {% set f = youtube.formats[key] %}
+              <tr>
+                <td>{{ formatLabels[key] }}</td>
+                <td><strong>{{ f.median | localeString }}</strong></td>
+                <td>{{ f.min | localeString }} – {{ f.max | localeString }}</td>
+                <td>{{ f.n }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <p class="ratecard-note">
+          Angka median dari {{ youtube.window.videosSummarized }} video terbaru yang sudah tayang minimal
+          {{ youtube.window.matureMinDays }} hari ({{ youtube.window.statsFrom }} – {{ youtube.window.statsTo }}).
+          {% if youtube.updatedAt %}
+            Diperbarui otomatis: {{ youtube.updatedAt | localeDate }}.
+          {% endif %}
+        </p>
+      {% endif %}
+    {% else %}
+      <p class="ratecard-note">
+        Statistik YouTube terkini belum tersedia saat ini. Silakan lihat
+        <a href="/kerjasama/">halaman media kit</a> atau hubungi langsung untuk angka terbaru.
+      </p>
+    {% endif %}
+
+    {% if ratecard.instagram and ratecard.instagram.stats and ratecard.instagram.stats.length %}
+      <h3>Jangkauan Instagram ({{ ratecard.instagram.handle }})</h3>
+      <div class="ratecard-stats">
+        {% for s in ratecard.instagram.stats %}
+          {{ statCard(s.figure, s.label, s.note) }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="ratecard-section">
+    <h2>Paket Bundle</h2>
+    <p class="ratecard-note">
+      Pilihan paket gabungan untuk jangkauan lebih luas dengan nilai lebih hemat dibandingkan ambil satuan.
+    </p>
+    <div class="ratecard-bundles">
+      {% for bundle in ratecard.bundles %}
+        <article class="ratecard-bundle">
+          <div class="ratecard-bundle-top">
+            <h3>{{ bundle.name }}</h3>
+            {% if bundle.badge %}
+              <span class="ratecard-badge">{{ bundle.badge }}</span>
+            {% endif %}
+          </div>
+          <p class="ratecard-price">
+            <span class="ratecard-price-prefix">Mulai dari</span>
+            <strong>Rp {{ bundle.price | localeString }}</strong>
+            <span class="ratecard-price-unit">{{ bundle.unit }}</span>
+          </p>
+          {% if bundle.regularPrice %}
+            <p class="ratecard-regular-price">
+              Harga satuan: <s>Rp {{ bundle.regularPrice | localeString }}</s>
+            </p>
+          {% endif %}
+          <p class="ratecard-bundle-summary">{{ bundle.summary }}</p>
+          <p class="ratecard-bundle-fit">{{ bundle.fit }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="ratecard-section">
+    <h2>Daftar Harga Satuan</h2>
+    {% for channel in ratecard.channels %}
+      <div class="ratecard-channel">
+        <div class="ratecard-channel-head">
+          <h3>{{ channel.name }}</h3>
+          <a class="ratecard-channel-handle" href="{{ channel.url }}" rel="noopener noreferrer">{{ channel.handle }}</a>
+        </div>
+        <p class="ratecard-note">{{ channel.description }}</p>
+        <table class="ratecard-table ratecard-rates-table">
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Keterangan</th>
+              <th>Mulai dari</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in channel.items %}
+              <tr>
+                <td class="ratecard-format-cell">
+                  <strong>{{ item.name }}</strong>
+                  <span class="ratecard-producer">{{ item.producer }}</span>
+                </td>
+                <td class="ratecard-details-cell">{{ item.details }}</td>
+                <td class="ratecard-price-cell">
+                  <strong>Rp {{ item.price | localeString }}</strong>
+                  <span class="ratecard-unit">{{ item.unit }}</span>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="ratecard-section">
+    <h2>Pernah Dipercaya Oleh</h2>
+    <ul class="ratecard-brands">
+      {% for brand in ratecard.brands %}
+        <li>{{ brand }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if ratecard.notes and ratecard.notes.length %}
+    <section class="ratecard-section">
+      <h2>Catatan</h2>
+      <ul class="ratecard-notes-list">
+        {% for note in ratecard.notes %}
+          <li>{{ note }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="ratecard-section" id="kontak">
+    <h2>Ajukan Kerjasama</h2>
+    <p class="ratecard-note">
+      Kirimkan brief singkat (objektif, paket/format yang diminati, dan perkiraan timeline) melalui
+      surel atau WhatsApp di bawah ini. Saya akan membalas dengan penawaran yang sesuai.
+    </p>
+    <div class="ratecard-contact-actions">
+      <a class="ratecard-cta ratecard-cta-primary" href="{{ ratecard.contact.mailto }}">
+        Email: {{ ratecard.contact.email }}
+      </a>
+      <a class="ratecard-cta" href="{{ ratecard.contact.whatsappUrl }}" rel="noopener noreferrer">
+        WhatsApp: {{ ratecard.contact.phoneDisplay }}
+      </a>
+    </div>
+  </section>
+{% endmacro %}
