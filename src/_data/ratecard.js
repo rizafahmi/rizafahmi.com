@@ -1,13 +1,26 @@
 /**
  * Data kurasi untuk halaman /ratecard/ (unlisted / noindex).
  *
+ * Struktur halaman, sengaja dibuat sedikit pilihan supaya sponsor cepat memilih:
+ *   1. `packages`: 3 paket berdasarkan objektif. Satu diberi `featured: true`
+ *      (badge "Paling populer"); cukup satu saja.
+ *   2. `items`: harga satuan, maksimal ±4 baris. Format kecil (Story, Community
+ *      Post, slot livestream satuan) TIDAK dijual satuan; mereka bonus/isi paket.
+ *   3. `extras`: biaya tambahan dalam persen dari nilai kerjasama.
+ *
  * Cara mengubah:
- *   - Ubah harga, deskripsi, atau paket bundle langsung di objek di bawah ini.
  *   - Statistik YouTube TIDAK disimpan di sini; diambil otomatis dari
  *     `src/_data/youtube.json` (sumber yang sama dengan /kerjasama/).
- *   - Untuk menampilkan statistik Instagram, isi array `instagram.stats` dengan
- *     objek `{ figure, label, note }` (mis. `{ figure: "6.500+", label: "pengikut" }`).
- *     Jika dibiarkan kosong `[]`, blok statistik Instagram tidak dirender.
+ *   - Statistik kanal lain ada di `audiences`. Kanal dengan `stats: []` tidak dirender.
+ *
+ * Aturan harga (dijaga oleh test/ratecard-page.test.js):
+ *   - `components` paket hanya boleh berisi nama dari `items`; `regularPrice`
+ *     harus sama dengan jumlah harganya. Badge "Hemat Rp X" dihitung otomatis
+ *     di template dari `regularPrice - price`, jadi jangan ditulis manual.
+ *   - Paket tanpa `components` (mis. Livestream) tidak punya harga coret.
+ *   - Halaman ini menampilkan median views per format tepat di atas harga, jadi
+ *     sponsor bisa menghitung biaya per 1.000 views sendiri. Kalau median naik
+ *     signifikan (mis. Shorts > 1.000), itu alasan menaikkan harga, bukan sebaliknya.
  */
 
 export default {
@@ -23,167 +36,126 @@ export default {
     whatsappUrl:
       "https://wa.me/628128231512?text=Halo%20Riza%2C%20saya%20tertarik%20diskusi%20kerjasama%20sponsorship%20setelah%20melihat%20rate%20card%20di%20rizafahmi.com%2Fratecard.",
   },
-  instagram: {
-    handle: "@rizafahmi",
-    url: "https://instagram.com/rizafahmi",
-    // Angka profil publik per Desember 2026; tambahkan metrik Insights
-    // (mis. tayangan / interaksi 90 hari terakhir) jika ingin ditampilkan.
-    stats: [
-      { figure: "6.773", label: "pengikut", note: "per Desember 2026" },
-      { figure: "815", label: "kiriman", note: "total unggahan publik" },
-    ],
-  },
-  bundles: [
+  audiences: [
     {
-      name: "Paket Full Livestream",
-      badge: "Hemat Rp 1.000.000",
-      price: 4000000,
-      unit: "per sesi",
-      regularPrice: 5000000,
-      summary:
-        "Pre-stream (30s) + Placement logo selama sesi + Shoutout dinarasikan dalam 1 sesi livestream.",
-      fit: "Cocok untuk awareness cepat, peluncuran fitur, promo acara, dan hiring.",
+      name: "Instagram",
+      links: [{ label: "@rizafahmi", url: "https://instagram.com/rizafahmi" }],
+      // Angka profil publik per Desember 2026.
+      stats: [
+        { figure: "6.773", label: "pengikut", note: "per Desember 2026" },
+        { figure: "815", label: "kiriman", note: "total unggahan publik" },
+      ],
     },
     {
-      name: "Sponsor Ngobrolin WEB",
-      badge: "Hemat Rp 4.000.000",
-      price: 14000000,
-      unit: "per 4 episode",
-      regularPrice: 18000000,
-      summary: "Paket Full Livestream × 4 episode Ngobrolin WEB + 1× Amplifier di X & LinkedIn.",
-      fit: "Cocok untuk brand awareness berkelanjutan dan rekrutmen developer.",
-    },
-    {
-      name: "Paket Short-Form Lintas Kanal",
-      badge: "Hemat Rp 2.500.000",
-      price: 6000000,
-      unit: "per paket",
-      regularPrice: 8500000,
-      summary:
-        "1 YouTube Short + 1 Instagram Reels (1 produksi, 2 kanal) + 1 Instagram Story dengan link.",
-      fit: "Cocok untuk jangkauan maksimal konten pendek di dua platform sekaligus.",
-    },
-    {
-      name: "Paket Product Launch",
-      badge: "Hemat Rp 2.500.000",
-      price: 14000000,
-      unit: "per kampanye",
-      regularPrice: 16500000,
-      summary:
-        "1 Recorded Video YouTube + 1 Short/Reels cutdown + Community Post + Amplifier di X & LinkedIn.",
-      fit: "Cocok untuk peluncuran produk, DevTools, cloud platform, dan tutorial mendalam.",
+      name: "X & LinkedIn",
+      links: [
+        { label: "@rizafahmi22", url: "https://x.com/rizafahmi22" },
+        { label: "in/rizafahmi", url: "https://www.linkedin.com/in/rizafahmi/" },
+      ],
+      // Desember 2026: median ~360 impressions/post LinkedIn (8 post terakhir) dan
+      // ~400 views/post X (4 post terakhir) → ±750 impressions per Amplifier.
+      // Naikkan harga Amplifier kalau median gabungan konsisten > 1.500.
+      stats: [
+        { figure: "11.187", label: "pengikut LinkedIn", note: "engineer, tech lead, founder" },
+        { figure: "7.006", label: "pengikut X", note: "per Desember 2026" },
+      ],
     },
   ],
-  channels: [
+  packages: [
     {
-      id: "youtube",
-      name: "YouTube",
-      handle: "youtube.com/rizafahmi",
-      url: "https://www.youtube.com/@RizaFahmi",
-      description:
-        "Konten pemrograman untuk developer Indonesia — AI dan agentic coding, Elixir, arsitektur, cloud, dan pengembangan web.",
-      items: [
-        {
-          name: "Recorded Video",
-          price: 10000000,
-          unit: "per video",
-          producer: "Materi oleh kreator",
-          details:
-            "Video dedikasi dengan topik dari klien. Cocok untuk demo produk, tutorial, dan review mendalam.",
-        },
-        {
-          name: "YouTube Shorts",
-          price: 3500000,
-          unit: "per video",
-          producer: "Materi oleh kreator",
-          details:
-            "Video pendek vertikal (≤60 detik), format paling aktif di kanal. Cocok untuk highlight fitur atau tips cepat.",
-        },
-        {
-          name: "Shoutout Ads",
-          price: 2500000,
-          unit: "per sesi",
-          producer: "Materi oleh klien",
-          details:
-            "Pesan sponsor dibacakan dan dinarasikan langsung saat livestream + tautan di deskripsi/pinned chat.",
-        },
-        {
-          name: "Placement Ads",
-          price: 1500000,
-          unit: "per sesi",
-          producer: "Materi oleh klien",
-          details:
-            "Logo atau banner sponsor tampil di layar selama sesi livestream berlangsung. Cocok untuk brand awareness.",
-        },
-        {
-          name: "Pre-stream Sponsorship",
-          price: 1000000,
-          unit: "per sesi",
-          producer: "Materi oleh klien",
-          details:
-            "Video berdurasi 30 detik yang diputar sebelum sesi livestream dimulai. Cocok untuk produk, acara, dan hiring.",
-        },
-        {
-          name: "Community Post",
-          price: 1000000,
-          unit: "per post",
-          producer: "Materi oleh kreator",
-          details:
-            "Unggahan teks/gambar di tab Komunitas YouTube untuk pengumuman acara, promo, atau lowongan kerja.",
-        },
+      name: "Sponsor Mention & Livestream",
+      goal: "Awareness cepat, promo acara, hiring",
+      price: 2750000,
+      unit: "per sesi / video",
+      includes: [
+        "Mention/shoutout 30–60 detik dibacakan langsung (di livestream atau video rekaman)",
+        "Tautan di deskripsi dan pinned comment/chat",
+        "Khusus livestream: video pre-stream 30 detik (materi klien) + logo/banner di layar sepanjang sesi",
+      ],
+      option: {
+        label: "4 episode Ngobrolin WEB + 1× Amplifier X & LinkedIn",
+        price: 10500000,
+        // 4 × 2,75jt + Amplifier 1jt
+        regularPrice: 12000000,
+      },
+    },
+    {
+      name: "Short-Form Lintas Kanal",
+      goal: "Jangkauan maksimal konten pendek",
+      featured: true,
+      price: 3500000,
+      unit: "per paket",
+      components: ["Short video", "Short video"],
+      regularPrice: 4000000,
+      includes: [
+        "1 video pendek vertikal, tayang di YouTube Shorts dan Instagram Reels",
+        "Bonus: 1 Instagram Story dengan link sticker",
       ],
     },
     {
-      id: "instagram",
-      name: "Instagram",
-      handle: "instagram.com/rizafahmi",
-      url: "https://instagram.com/rizafahmi",
-      description:
-        "Informasi dan inspirasi pemrograman dalam format visual dan video singkat untuk developer dan penggiat teknologi.",
-      items: [
-        {
-          name: "Reels",
-          price: 3500000,
-          unit: "per reels",
-          producer: "Materi oleh kreator",
-          details:
-            "Video vertikal ~1 menit. Cocok untuk promosi produk, acara, branding, atau penjelasan konsep singkat.",
-        },
-        {
-          name: "Feed & Carousel",
-          price: 2500000,
-          unit: "per feed",
-          producer: "Materi oleh kreator",
-          details:
-            "Foto tunggal atau carousel microblog/infografis di Instagram feed. Cocok untuk edukasi produk dan branding.",
-        },
-        {
-          name: "Story",
-          price: 1500000,
-          unit: "per story",
-          producer: "Materi oleh kreator",
-          details:
-            "1–3 frame foto atau video singkat lengkap dengan link sticker. Cocok untuk reminder acara dan promo cepat.",
-        },
+      name: "Product Launch",
+      goal: "Peluncuran produk, DevTools, cloud platform",
+      price: 9000000,
+      unit: "per kampanye",
+      components: ["Recorded Video", "Short video", "Amplifier X & LinkedIn"],
+      regularPrice: 10500000,
+      includes: [
+        "1 video YouTube dedikasi (demo, tutorial, atau review mendalam)",
+        "1 cutdown pendek untuk Shorts/Reels",
+        "Amplifier: 1 utas X + 1 post LinkedIn",
+        "Bonus: Community Post di YouTube",
       ],
     },
+  ],
+  items: [
     {
-      id: "amplifier",
-      name: "Amplifier (X & LinkedIn)",
-      handle: "@rizafahmi22 · linkedin.com/in/rizafahmi",
-      url: "https://www.linkedin.com/in/rizafahmi/",
-      description:
-        "Distribusi tambahan di X dan LinkedIn untuk menjangkau komunitas engineer, tech lead, dan decision maker.",
-      items: [
-        {
-          name: "Amplifier X & LinkedIn",
-          price: 2000000,
-          unit: "per paket",
-          producer: "Materi oleh kreator",
-          details:
-            "1 utas/post di X dan 1 post di LinkedIn. Bisa diambil satuan atau sebagai add-on kampanye YouTube/Instagram.",
-        },
-      ],
+      name: "Recorded Video",
+      channel: "YouTube",
+      price: 7500000,
+      unit: "per video",
+      details:
+        "Video dedikasi dengan topik dari klien, materi disusun kreator. Cocok untuk demo produk, tutorial, dan review mendalam.",
+    },
+    {
+      name: "Short video",
+      channel: "YouTube Shorts atau Instagram Reels",
+      price: 2000000,
+      unit: "per video, 1 kanal",
+      details:
+        "Video vertikal ≤60 detik, materi disusun kreator. Format paling aktif di kanal. Ingin tayang di dua kanal? Ambil paket Short-Form.",
+    },
+    {
+      name: "Feed & Carousel",
+      channel: "Instagram",
+      price: 1500000,
+      unit: "per post",
+      details: "Foto tunggal atau carousel infografis. Cocok untuk edukasi produk dan branding.",
+    },
+    {
+      name: "Amplifier X & LinkedIn",
+      channel: "X + LinkedIn",
+      price: 1000000,
+      unit: "per paket",
+      details:
+        "1 utas di X dan 1 post di LinkedIn. Bisa satuan atau add-on kampanye YouTube/Instagram.",
+    },
+  ],
+  extras: [
+    {
+      name: "Hak pakai iklan (whitelisting)",
+      surcharge: "+30–50%",
+      details:
+        "Konten boleh dipakai sebagai iklan berbayar di akun brand. Persentase tergantung durasi dan kanal iklan.",
+    },
+    {
+      name: "Eksklusivitas kategori",
+      surcharge: "+25%",
+      details: "Tidak menerima sponsor dari kompetitor langsung selama 30 hari setelah tayang.",
+    },
+    {
+      name: "Pengerjaan kilat",
+      surcharge: "+25%",
+      details: "Tayang kurang dari 7 hari sejak brief disetujui.",
     },
   ],
   brands: [
@@ -197,6 +169,7 @@ export default {
     "DeepTech",
   ],
   notes: [
+    "Semua format YouTube (mention 30–60 detik, Shorts, maupun video khusus) sudah termasuk tautan di deskripsi dan/atau pinned comment — tautan deskripsi tidak dijual terpisah.",
     "Semua harga berstatus mulai dari (starting rate) dan dapat disesuaikan mengikuti ruang lingkup, objektif, timeline, dan kebutuhan deliverables.",
     "Tersedia skema kerja sama kustom (seri episode, workshop/webinar, atau kampanye multi-bulan) berdasarkan brief.",
   ],

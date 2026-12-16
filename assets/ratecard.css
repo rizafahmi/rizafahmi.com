@@ -237,6 +237,36 @@
   font-size: 0.9375rem;
 }
 
+/* Paket unggulan: border lebih tebal + badge cobalt, tanpa bayangan/gradien */
+.ratecard-bundle-featured {
+  border-width: 4px;
+}
+
+.ratecard-badge-featured {
+  background-color: var(--accent-cobalt);
+  color: #ffffff;
+}
+
+.ratecard-bundle-goal {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--meta-color);
+}
+
+.ratecard-regular-price .ratecard-badge {
+  margin-left: 0.375rem;
+}
+
+.ratecard-bundle-includes {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+}
+
 .ratecard-bundle-fit {
   margin: auto 0 0;
   padding-top: 0.5rem;
@@ -528,7 +558,7 @@
 
   .ratecard-bundles {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0.6rem;
     margin-top: 0.5rem;
   }
@@ -538,6 +568,10 @@
     border: 1pt solid #000000;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .ratecard-bundle-featured {
+    border-width: 2.5pt;
   }
 
   .ratecard-badge {
@@ -592,6 +626,7 @@
   .ratecard-price-unit,
   .ratecard-regular-price,
   .ratecard-bundle-fit,
+  .ratecard-bundle-goal,
   .ratecard-producer,
   .ratecard-unit {
     color: #333333 !important;
