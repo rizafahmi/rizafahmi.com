@@ -7,28 +7,28 @@
     "thumbnail": "https://yt3.ggpht.com/vFHuT39fHI70_X3pUZSj3Cne2Q9hLqMnSB5cApxUDt0rIixwlh3UgBXuRJZybXelbNzeP6G-99E=s800-c-k-c0x00ffffff-no-rj"
   },
   "stats": {
-    "subscribers": 7270,
-    "totalViews": 400287,
-    "videoCount": 904
+    "subscribers": 7280,
+    "totalViews": 401307,
+    "videoCount": 908
   },
   "momentum": {
-    "videosLast12Months": 166,
-    "viewsLast12Months": 70056,
-    "uploadsPerMonth": 13.8,
+    "videosLast12Months": 170,
+    "viewsLast12Months": 70918,
+    "uploadsPerMonth": 14.2,
     "monthsCovered": 12
   },
   "formats": {
     "shorts": {
-      "n": 94,
-      "median": 221,
-      "p25": 157,
+      "n": 97,
+      "median": 219,
+      "p25": 153,
       "p75": 564,
       "min": 56,
       "max": 1716
     },
     "episode": {
-      "n": 86,
-      "median": 313,
+      "n": 85,
+      "median": 317,
       "p25": 230,
       "p75": 510,
       "min": 109,
@@ -44,7 +44,7 @@
     }
   },
   "ngobrolinWeb": {
-    "episodes": 51,
+    "episodes": 50,
     "median": 259,
     "min": 109,
     "max": 1546
@@ -91,27 +91,63 @@
       "title": "Salah satu alat untuk menghemat token: RTK",
       "publishedAt": "2026-06-10T13:00:14Z",
       "url": "https://www.youtube.com/watch?v=upVDf49vT1c",
-      "views": 1416,
+      "views": 1426,
       "durationSeconds": 41,
       "isLive": false
     },
     {
-      "id": "PV4LBJ5-PuE",
-      "title": "Dulu perang framework sekarang perang AI",
-      "publishedAt": "2026-11-27T13:00:38Z",
-      "url": "https://www.youtube.com/watch?v=PV4LBJ5-PuE",
-      "views": 1304,
-      "durationSeconds": 32,
+      "id": "86Vx8jjdc5s",
+      "title": "Jaman sekarang kita sangat dimanjakan AI. Tanya apa saja pasti bakal dapat jawabannya. Tapi bayar 💸",
+      "publishedAt": "2026-12-04T13:00:06Z",
+      "url": "https://www.youtube.com/watch?v=86Vx8jjdc5s",
+      "views": 1323,
+      "durationSeconds": 46,
       "isLive": false
     }
   ],
   "recentVideos": [
     {
+      "id": "LGQOM_gyeI4",
+      "title": "Pentingnya paham cara membandingkan LLM",
+      "publishedAt": "2026-12-25T13:00:10Z",
+      "url": "https://www.youtube.com/watch?v=LGQOM_gyeI4",
+      "views": 26,
+      "durationSeconds": 40,
+      "isLive": false
+    },
+    {
+      "id": "KjNR0W7qSqY",
+      "title": "Enak tapi tidak gratis!",
+      "publishedAt": "2026-12-24T13:00:24Z",
+      "url": "https://www.youtube.com/watch?v=KjNR0W7qSqY",
+      "views": 32,
+      "durationSeconds": 46,
+      "isLive": false
+    },
+    {
+      "id": "Ahwbv2HgdvE",
+      "title": "AI dan LLM memang bisa bikin FOMO!",
+      "publishedAt": "2026-12-23T13:00:27Z",
+      "url": "https://www.youtube.com/watch?v=Ahwbv2HgdvE",
+      "views": 32,
+      "durationSeconds": 167,
+      "isLive": false
+    },
+    {
+      "id": "M9vL50TBopE",
+      "title": "Kaleidoskop 2026: Setahun Ngoding Web di Era Agent",
+      "publishedAt": "2026-12-23T02:36:36Z",
+      "url": "https://www.youtube.com/watch?v=M9vL50TBopE",
+      "views": 549,
+      "durationSeconds": 4871,
+      "isLive": true
+    },
+    {
       "id": "TGcryMCa8KI",
       "title": "33 Fitur CSS 2026 Pengganti JavaScript | Ngobrolin WEB",
       "publishedAt": "2026-12-16T03:08:29Z",
       "url": "https://www.youtube.com/watch?v=TGcryMCa8KI",
-      "views": 610,
+      "views": 642,
       "durationSeconds": 6574,
       "isLive": true
     },
@@ -120,54 +156,18 @@
       "title": "Kemampuan merangkai kode hingga menjadi aplikasi merupakan",
       "publishedAt": "2026-12-11T13:00:34Z",
       "url": "https://www.youtube.com/watch?v=c0YH47MRx4s",
-      "views": 75,
+      "views": 82,
       "durationSeconds": 122,
-      "isLive": false
-    },
-    {
-      "id": "dOIosEylTNo",
-      "title": "Penjelasan singkat tentang agent skill p-stack karya Mbak Poteto",
-      "publishedAt": "2026-12-10T13:00:00Z",
-      "url": "https://www.youtube.com/watch?v=dOIosEylTNo",
-      "views": 70,
-      "durationSeconds": 103,
-      "isLive": false
-    },
-    {
-      "id": "papYkWOY0tI",
-      "title": "Bagaimana cara memilih LLM agar sesuai keinginan?",
-      "publishedAt": "2026-12-09T13:00:19Z",
-      "url": "https://www.youtube.com/watch?v=papYkWOY0tI",
-      "views": 303,
-      "durationSeconds": 40,
-      "isLive": false
-    },
-    {
-      "id": "UPuNk1vITsE",
-      "title": "Kenapa Tiap Hari Muncul Browser Baru? | Ngobrolin WEB",
-      "publishedAt": "2026-12-09T02:57:42Z",
-      "url": "https://www.youtube.com/watch?v=UPuNk1vITsE",
-      "views": 642,
-      "durationSeconds": 6330,
-      "isLive": true
-    },
-    {
-      "id": "86Vx8jjdc5s",
-      "title": "Jaman sekarang kita sangat dimanjakan AI. Tanya apa saja pasti bakal dapat jawabannya. Tapi bayar 💸",
-      "publishedAt": "2026-12-04T13:00:06Z",
-      "url": "https://www.youtube.com/watch?v=86Vx8jjdc5s",
-      "views": 1320,
-      "durationSeconds": 46,
       "isLive": false
     }
   ],
   "window": {
     "videosAnalyzed": 300,
-    "from": "2024-05-22",
-    "to": "2026-12-16",
-    "videosSummarized": 181,
-    "statsFrom": "2025-09-24",
-    "statsTo": "2026-11-27",
+    "from": "2024-06-05",
+    "to": "2026-12-25",
+    "videosSummarized": 183,
+    "statsFrom": "2025-10-01",
+    "statsTo": "2026-12-04",
     "matureMinDays": 21,
     "statsMaxAgeDays": 456
   },
@@ -233,7 +233,7 @@
       "tag": "Edukasi"
     }
   ],
-  "updatedAt": "2026-12-21T00:18:04.535Z",
+  "updatedAt": "2026-12-28T00:47:20.234Z",
   "source": {
     "api": "YouTube Data API v3",
     "note": "Public stats only. For geo/demographics, use YouTube Analytics API + OAuth."
